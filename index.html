@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rahat Queue</title>
+  <meta name="description" content="Prototype disaster message triage for a control-room operator">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to queue</a>
+  <header>
+  <p class="notice" role="note" data-i18n="notice">Decision-support prototype. NOT a real emergency service. In an emergency in India, call 112.</p>
+  <div class="top">
+    <h1>Rahat Queue</h1>
+    <nav class="tabs" aria-label="Views">
+      <button type="button" data-view="queue" data-i18n="tabQueue" aria-pressed="true">Queue</button>
+      <button type="button" data-view="map" data-i18n="tabMap" aria-pressed="false">Map</button>
+      <button type="button" data-view="trust" data-i18n="tabTrust" aria-pressed="false">Trust</button>
+    </nav>
+    <label class="lang"><span data-i18n="uiLanguage">Language</span>
+      <select id="ui-lang">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="bn">বাংলা</option>
+      </select>
+    </label>
+  </div>
+  </header>
+
+  <section id="stats" class="stats" aria-label="Dashboard"></section>
+
+  <div class="layout">
+    <aside class="intake" aria-labelledby="intake-title">
+      <h2 id="intake-title" data-i18n="intakeTitle">New messages</h2>
+      <label for="input" data-i18n="intakeHint">One message per line</label>
+      <textarea id="input" rows="7" maxlength="20000"></textarea>
+      <div class="row">
+        <button type="button" id="submit" class="primary" data-i18n="analyse">Add to queue</button>
+        <button type="button" id="sample" data-i18n="sample">Load examples</button>
+      </div>
+      <div class="row">
+        <button type="button" id="voice" data-i18n="voice" aria-pressed="false">Speak</button>
+        <label><span class="sr" data-i18n="voiceLanguage">Voice language</span>
+          <select id="voice-lang">
+            <option value="hi-IN">हिन्दी</option>
+            <option value="bn-IN">বাংলা</option>
+            <option value="en-IN">English (India)</option>
+          </select>
+        </label>
+      </div>
+      <hr>
+      <div class="row">
+        <button type="button" id="night" data-i18n="simulate">Simulate Night</button>
+        <button type="button" id="clear" data-i18n="clear">Clear board</button>
+      </div>
+      <p id="clock" class="muted"></p>
+      <p id="status" class="status" role="status"></p>
+    </aside>
+
+    <main id="main" tabindex="-1">
+      <p id="announce" class="sr" aria-live="assertive"></p>
+      <section id="view-queue"></section>
+      <section id="view-map" hidden>
+        <p id="map-help" class="muted"></p>
+        <div id="map" role="region" aria-label="Map of verified incidents"></div>
+        <ul id="unplotted"></ul>
+      </section>
+      <section id="view-trust" hidden></section>
+    </main>
+  </div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
